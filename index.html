@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Worm Arena Battle Royale - 4-player cyberpunk snake battle royale with AI bots, power-ups, and procedural battle music.">
+  <title>Worm Arena | Cyberpunk Snake Battle Royale</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="game-container">
+    <header>
+      <h1 id="gameTitle">Worm Arena</h1>
+      <div class="tagline">4-Bot Cyberpunk Battle Royale — Phase 5 Final</div>
+    </header>
+
+    <!-- HUD -->
+    <div class="hud-panel" id="hudPanel">
+      <div class="score-display">
+        <div class="score-box" id="scoreBoxCurrent">
+          <span class="score-label">Score</span>
+          <span class="score-value" id="currentScore">0000</span>
+        </div>
+        <div class="score-box high-score" id="scoreBoxHigh">
+          <span class="score-label">High Score</span>
+          <span class="score-value" id="highScore">0000</span>
+        </div>
+      </div>
+
+      <div class="controls-help" id="controlsHelp">
+        <span>MOVE: <span class="key-badge">W</span> <span class="key-badge">A</span> <span class="key-badge">S</span> <span class="key-badge">D</span> / <span class="key-badge">▲▼◀▶</span></span>
+        <span>MUTE: <span class="key-badge">M</span></span>
+      </div>
+
+      <!-- Mute Button -->
+      <button id="muteBtn" title="Toggle Music (M)" style="
+        font-size:1.2rem; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.15);
+        color:#fff; border-radius:6px; padding:0.3rem 0.6rem; cursor:pointer;
+        transition:all .2s ease; line-height:1;">🔊</button>
+    </div>
+
+    <!-- Canvas Area -->
+    <div class="canvas-wrapper" id="canvasWrapper">
+      <canvas id="gameCanvas" width="800" height="600"></canvas>
+
+      <!-- Start Overlay -->
+      <div class="overlay" id="startOverlay">
+        <h2 class="overlay-title" id="startTitle">Worm Arena</h2>
+        <p class="overlay-text" id="startInstructions">Eat · Grow · Outlast. 4 AI rivals await.</p>
+        <button class="action-btn" id="startBtn">Enter Arena</button>
+      </div>
+
+      <!-- Game Over Overlay -->
+      <div class="overlay hidden" id="gameOverOverlay">
+        <h2 class="overlay-title" id="gameOverTitle" style="color: var(--neon-pink);">Wasted</h2>
+        <p class="overlay-text" id="finalScoreText">Your Score: <span id="finalScoreVal">0</span></p>
+        <button class="action-btn" id="restartBtn">Re-Enter Arena</button>
+      </div>
+    </div>
+
+    <footer>
+      <p>&copy; 2026 Worm Arena &nbsp;|&nbsp; 🎒 Items &nbsp;·&nbsp; 🤖 AI Rivals &nbsp;·&nbsp; 🎵 Battle Music</p>
+    </footer>
+  </div>
+
+  <!-- Debug Panel (Phase testing) -->
+  <div id="debugPanel" style="position:fixed;bottom:10px;right:10px;z-index:9999;display:flex;gap:6px;
+       background:rgba(20,16,38,.88);border:1px solid rgba(139,92,246,.3);padding:7px;border-radius:8px;
+       backdrop-filter:blur(5px);">
+    <button id="debugGolden" onclick="applyItemEffect('GOLDEN_APPLE',null)"
+      style="padding:4px 8px;background:#fbbf24;color:#000;border:none;border-radius:4px;font-weight:bold;cursor:pointer;font-size:11px;">🍎 Gold</button>
+    <button id="debugPoison" onclick="applyItemEffect('POISON_APPLE',null)"
+      style="padding:4px 8px;background:#a855f7;color:#fff;border:none;border-radius:4px;font-weight:bold;cursor:pointer;font-size:11px;">☠️ Poison</button>
+    <button id="debugBoots"  onclick="applyItemEffect('SWIFT_BOOTS',null)"
+      style="padding:4px 8px;background:#f59e0b;color:#fff;border:none;border-radius:4px;font-weight:bold;cursor:pointer;font-size:11px;">⚡ Boots</button>
+    <button id="debugShield" onclick="applyItemEffect('TURTLE_SHELL',null)"
+      style="padding:4px 8px;background:#10b981;color:#fff;border:none;border-radius:4px;font-weight:bold;cursor:pointer;font-size:11px;">🛡 Shield</button>
+  </div>
+
+  <script src="game.js?v=5.0.0"></script>
+</body>
+</html>
