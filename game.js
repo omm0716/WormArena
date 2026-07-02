@@ -1,7 +1,8 @@
 /**
- * Worm Arena — Phase 5: Rules, Polish & Battle Music
+ * Worm Arena — Phase 5 + Mobile
  * Features: unified collision rules, AI item buffs, camera shake,
- *           kill flash, speed afterimage, Web Audio battle score.
+ *           kill flash, speed afterimage, Web Audio battle score,
+ *           responsive canvas resize, swipe & D-pad joystick.
  */
 
 // ================================================================
@@ -1081,3 +1082,79 @@ function gameLoop (ts) {
 }
 
 draw();
+
+// ================================================================
+// MOBILE — Canvas Auto-Resize
+// ================================================================
+function resizeCanvas () {
+  const wrapper = document.getElementById('canvasWrapper');
+  if (!wrapper) return;
+  const w = wrapper.clientWidth;
+  const h = wrapper.clientHeight;
+  if (w > 0 && h > 0) {
+    canvas.width  = w;
+    canvas.height = h;
+  }
+  if (worm.length > 0) updateCamera();
+}
+
+// Use ResizeObserver for instant response (no delay vs window resize)
+if (typeof ResizeObserver !== 'undefined') {
+  const ro = new ResizeObserver(() => { resizeCanvas(); if (!isGameActive) draw(); });
+  ro.observe(document.getElementById('canvasWrapper'));
+} else {
+  window.addEventListener('resize', () => { resizeCanvas(); if (!isGameActive) draw(); });
+}
+resizeCanvas();
+
+// ================================================================
+// MOBILE — Helper: push direction (shared by keyboard, swipe, D-pad)
+// ================================================================
+function pushDir (dir) {
+  if (!isGameActive || isGameOver) return;
+  const last = directionQueue.length ? directionQueue[directionQueue.length - 1] : direction;
+  if (dir !== OPP[last] && dir !== last && directionQueue.length < 2)
+    directionQueue.push(dir);
+}
+
+// ================================================================
+// MOBILE — Swipe Detection on Canvas
+// ================================================================
+let _tx = 0, _ty = 0;
+canvas.addEventListener('touchstart', e => {
+  _tx = e.touches[0].clientX;
+  _ty = e.touches[0].clientY;
+  // Start game on tap if on start screen
+  if (!isGameActive && !isGameOver) startGame();
+}, { passive: true });
+
+canvas.addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - _tx;
+  const dy = e.changedTouches[0].clientY - _ty;
+  const MIN_SWIPE = 22; // px threshold
+  if (Math.abs(dx) < MIN_SWIPE && Math.abs(dy) < MIN_SWIPE) return; // tap, not swipe
+  const dir = Math.abs(dx) > Math.abs(dy)
+    ? (dx > 0 ? 'RIGHT' : 'LEFT')
+    : (dy > 0 ? 'DOWN'  : 'UP');
+  pushDir(dir);
+}, { passive: true });
+
+// ================================================================
+// MOBILE — D-Pad Joystick Buttons
+// ================================================================
+function _joyActivate (e, btn) {
+  e.preventDefault();
+  const dir = btn.dataset.dir;
+  if (!dir) return;
+  pushDir(dir);
+  // Visual press feedback
+  btn.classList.add('pressed');
+  setTimeout(() => btn.classList.remove('pressed'), 140);
+  // Start game on first joystick tap
+  if (!isGameActive && !isGameOver) startGame();
+}
+
+document.querySelectorAll('.joy-btn').forEach(btn => {
+  btn.addEventListener('touchstart', e => _joyActivate(e, btn), { passive: false });
+  btn.addEventListener('mousedown',  e => _joyActivate(e, btn));
+});

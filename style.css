@@ -1,93 +1,110 @@
 @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&family=Inter:wght@300;400;600&display=swap');
 
+/* ================================================================
+   CSS Custom Properties
+================================================================ */
 :root {
-  --bg-dark: #07050f;
-  --bg-card: rgba(20, 16, 38, 0.65);
-  --border-neon: rgba(139, 92, 246, 0.3);
+  --bg-dark:          #07050f;
+  --bg-card:          rgba(20, 16, 38, 0.72);
+  --border-neon:      rgba(139, 92, 246, 0.3);
   --border-neon-glow: rgba(139, 92, 246, 0.6);
-  --neon-cyan: #06b6d4;
+  --neon-cyan:   #06b6d4;
   --neon-purple: #8b5cf6;
-  --neon-pink: #ec4899;
-  --neon-green: #10b981;
+  --neon-pink:   #ec4899;
+  --neon-green:  #10b981;
   --text-primary: #f3f4f6;
-  --text-muted: #9ca3af;
+  --text-muted:   #9ca3af;
 }
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+/* ================================================================
+   Reset & Base
+================================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%; height: 100%;
+  overflow: hidden;
+  background-color: var(--bg-dark);
 }
 
 body {
-  background-color: var(--bg-dark);
-  background-image: 
-    radial-gradient(at 0% 0%, rgba(139, 92, 246, 0.15) 0px, transparent 50%),
+  background-image:
+    radial-gradient(at 0% 0%,   rgba(139, 92, 246, 0.15) 0px, transparent 50%),
     radial-gradient(at 100% 100%, rgba(6, 182, 212, 0.12) 0px, transparent 50%),
-    radial-gradient(at 50% 50%, rgba(236, 72, 153, 0.05) 0px, transparent 70%);
+    radial-gradient(at 50% 50%,  rgba(236, 72, 153, 0.05) 0px, transparent 70%);
   color: var(--text-primary);
   font-family: 'Inter', sans-serif;
-  min-height: 100vh;
   display: flex;
-  flex-direction: column;
-  align-items: center;
+  align-items: stretch;
   justify-content: center;
-  overflow-x: hidden;
 }
 
+/* ================================================================
+   Game Container — full-height flex column
+================================================================ */
 .game-container {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 1.5rem;
-  max-width: 900px;
-  width: 95%;
-  padding: 1.5rem;
-  margin: auto;
+  width: 100%;
+  max-width: 960px;
+  height: 100vh;
+  padding: 0.75rem 0.75rem 0;
+  gap: 0.5rem;
+  overflow: hidden;
 }
 
+/* ================================================================
+   Header
+================================================================ */
 header {
   text-align: center;
-  margin-bottom: 0.5rem;
+  flex-shrink: 0;
+  padding-bottom: 0.25rem;
 }
 
 h1 {
   font-family: 'Orbitron', sans-serif;
   font-weight: 900;
-  font-size: 2.5rem;
+  font-size: 2.2rem;
   letter-spacing: 0.2rem;
   background: linear-gradient(to right, var(--neon-cyan), var(--neon-purple), var(--neon-pink));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   filter: drop-shadow(0 0 10px rgba(139, 92, 246, 0.4));
-  margin-bottom: 0.5rem;
   text-transform: uppercase;
 }
 
 .tagline {
-  font-size: 0.875rem;
+  font-size: 0.75rem;
   color: var(--text-muted);
   text-transform: uppercase;
   letter-spacing: 0.15rem;
+  margin-top: 0.15rem;
 }
 
-/* Glassmorphic Panel for Scores and Controls */
+/* ================================================================
+   HUD Panel
+================================================================ */
 .hud-panel {
   display: flex;
+  flex-shrink: 0;
   width: 100%;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
   background: var(--bg-card);
   backdrop-filter: blur(12px);
   border: 1px solid var(--border-neon);
-  border-radius: 12px;
-  padding: 1rem 2rem;
-  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  border-radius: 10px;
+  padding: 0.6rem 1.25rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
 }
 
 .score-display {
   display: flex;
-  gap: 2rem;
+  gap: 1.5rem;
+  align-items: center;
 }
 
 .score-box {
@@ -96,19 +113,20 @@ h1 {
 }
 
 .score-label {
-  font-size: 0.75rem;
+  font-size: 0.65rem;
   color: var(--text-muted);
   text-transform: uppercase;
   letter-spacing: 0.1rem;
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.1rem;
 }
 
 .score-value {
   font-family: 'Orbitron', sans-serif;
-  font-size: 1.75rem;
+  font-size: 1.5rem;
   font-weight: 700;
   color: var(--neon-cyan);
   text-shadow: 0 0 8px rgba(6, 182, 212, 0.5);
+  line-height: 1;
 }
 
 .score-box.high-score .score-value {
@@ -116,43 +134,55 @@ h1 {
   text-shadow: 0 0 8px rgba(236, 72, 153, 0.5);
 }
 
-#muteBtn:hover {
-  background: rgba(255, 255, 255, 0.18) !important;
-  transform: scale(1.1);
-}
-
-.hud-panel {
-  flex-wrap: wrap;
-  gap: 0.75rem;
-}
-
 .controls-help {
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   color: var(--text-muted);
   display: flex;
-  gap: 1rem;
+  gap: 0.75rem;
   font-family: 'Share Tech Mono', monospace;
+  flex-wrap: wrap;
 }
 
 .key-badge {
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.15);
-  padding: 0.15rem 0.4rem;
+  padding: 0.12rem 0.35rem;
   border-radius: 4px;
   color: var(--text-primary);
+  font-size: 0.68rem;
 }
 
-/* Canvas Area */
+/* Mute Button */
+#muteBtn {
+  font-size: 1.1rem;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #fff;
+  border-radius: 6px;
+  padding: 0.25rem 0.55rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  line-height: 1;
+  user-select: none;
+}
+#muteBtn:hover, #muteBtn:active {
+  background: rgba(255, 255, 255, 0.18);
+  transform: scale(1.1);
+}
+
+/* ================================================================
+   Canvas Wrapper — fills remaining vertical space
+================================================================ */
 .canvas-wrapper {
   position: relative;
+  flex: 1 1 0;
+  min-height: 0;
   width: 100%;
-  aspect-ratio: 4 / 3;
-  max-width: 800px;
-  background: rgba(5, 3, 12, 0.95);
-  border-radius: 16px;
+  background: rgba(5, 3, 12, 0.97);
+  border-radius: 14px;
   border: 2px solid var(--neon-purple);
-  box-shadow: 
-    0 0 20px rgba(139, 92, 246, 0.2),
+  box-shadow:
+    0 0 22px rgba(139, 92, 246, 0.22),
     inset 0 0 30px rgba(0, 0, 0, 0.8);
   overflow: hidden;
 }
@@ -161,23 +191,22 @@ h1 {
   display: block;
   width: 100%;
   height: 100%;
-  image-rendering: pixelated;
+  touch-action: none;  /* prevent scroll during swipe */
 }
 
-/* Overlay screens (Game Over, Start, Pause) */
+/* ================================================================
+   Overlay Screens
+================================================================ */
 .overlay {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(5, 3, 12, 0.85);
+  inset: 0;
+  background: rgba(5, 3, 12, 0.88);
   backdrop-filter: blur(8px);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 1.5rem;
+  gap: 1.25rem;
   transition: opacity 0.3s ease;
   z-index: 10;
 }
@@ -190,7 +219,7 @@ h1 {
 .overlay-title {
   font-family: 'Orbitron', sans-serif;
   font-weight: 900;
-  font-size: 3rem;
+  font-size: 2.8rem;
   letter-spacing: 0.3rem;
   color: var(--neon-pink);
   text-shadow: 0 0 20px rgba(236, 72, 153, 0.6);
@@ -199,7 +228,7 @@ h1 {
 }
 
 .overlay-text {
-  font-size: 1.1rem;
+  font-size: 1rem;
   color: var(--text-muted);
   text-transform: uppercase;
   letter-spacing: 0.1rem;
@@ -207,44 +236,235 @@ h1 {
 
 .action-btn {
   font-family: 'Orbitron', sans-serif;
-  font-size: 1.1rem;
+  font-size: 1rem;
   font-weight: 700;
   letter-spacing: 0.1rem;
   color: #fff;
   background: linear-gradient(135deg, var(--neon-purple), #5b21b6);
   border: 1px solid rgba(255, 255, 255, 0.2);
-  padding: 0.8rem 2.5rem;
+  padding: 0.75rem 2.2rem;
   border-radius: 8px;
   cursor: pointer;
   box-shadow: 0 0 15px rgba(139, 92, 246, 0.4);
   transition: all 0.2s ease;
   text-transform: uppercase;
+  -webkit-tap-highlight-color: transparent;
 }
+.action-btn:hover  { transform: translateY(-2px); box-shadow: 0 0 25px rgba(139, 92, 246, 0.8); background: linear-gradient(135deg, #a78bfa, var(--neon-purple)); }
+.action-btn:active { transform: translateY(1px); }
 
-.action-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 0 25px rgba(139, 92, 246, 0.8);
-  background: linear-gradient(135deg, #a78bfa, var(--neon-purple));
-}
-
-.action-btn:active {
-  transform: translateY(1px);
-}
-
+/* ================================================================
+   Footer
+================================================================ */
 footer {
-  margin-top: 1.5rem;
-  font-size: 0.75rem;
+  flex-shrink: 0;
+  text-align: center;
+  padding: 0.35rem 0 0.5rem;
+  font-size: 0.68rem;
   color: var(--text-muted);
-  opacity: 0.6;
+  opacity: 0.55;
 }
 
+/* ================================================================
+   Virtual D-Pad Joystick
+================================================================ */
+.joystick-overlay {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 50;
+  /* Always show on small screens via media query; hidden on large screens */
+  display: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.joystick-pad {
+  display: grid;
+  grid-template-areas:
+    ".    up    ."
+    "left  mid  right"
+    ".    down  .";
+  grid-template-columns: 56px 56px 56px;
+  grid-template-rows:    56px 56px 56px;
+  gap: 5px;
+  background: rgba(10, 8, 22, 0.72);
+  border: 1px solid rgba(139, 92, 246, 0.35);
+  border-radius: 18px;
+  padding: 10px;
+  backdrop-filter: blur(10px);
+  box-shadow:
+    0 0 18px rgba(139, 92, 246, 0.2),
+    inset 0 0 12px rgba(0, 0, 0, 0.6);
+}
+
+.joy-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  background: rgba(139, 92, 246, 0.15);
+  border: 1.5px solid rgba(139, 92, 246, 0.45);
+  border-radius: 12px;
+  color: var(--neon-purple);
+  font-size: 1.4rem;
+  cursor: pointer;
+  transition: background 0.1s, transform 0.08s, box-shadow 0.1s;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.joy-btn:hover   { background: rgba(139, 92, 246, 0.28); }
+.joy-btn:active,
+.joy-btn.pressed {
+  background: rgba(139, 92, 246, 0.5);
+  box-shadow: 0 0 14px rgba(139, 92, 246, 0.7), inset 0 0 8px rgba(139, 92, 246, 0.35);
+  transform: scale(0.91);
+  color: #fff;
+}
+
+.joy-btn[data-dir="UP"]    { grid-area: up;    }
+.joy-btn[data-dir="DOWN"]  { grid-area: down;  }
+.joy-btn[data-dir="LEFT"]  { grid-area: left;  }
+.joy-btn[data-dir="RIGHT"] { grid-area: right; }
+
+.joy-center-dot {
+  grid-area: mid;
+  background: rgba(139, 92, 246, 0.12);
+  border: 1.5px solid rgba(139, 92, 246, 0.3);
+  border-radius: 50%;
+  width: 22px;
+  height: 22px;
+  place-self: center;
+  pointer-events: none;
+}
+
+/* ================================================================
+   Debug Panel
+================================================================ */
+#debugPanel {
+  position: fixed;
+  bottom: 10px;
+  right: 10px;
+  z-index: 9999;
+}
+
+/* ================================================================
+   Animations
+================================================================ */
 @keyframes pulse {
-  0% {
-    transform: scale(1);
-    text-shadow: 0 0 20px rgba(236, 72, 153, 0.6);
+  0%   { transform: scale(1);    text-shadow: 0 0 20px rgba(236, 72, 153, 0.6); }
+  100% { transform: scale(1.03); text-shadow: 0 0 30px rgba(236, 72, 153, 0.9), 0 0 10px rgba(236, 72, 153, 0.5); }
+}
+
+/* ================================================================
+   RESPONSIVE — Tablet & Desktop tweaks
+================================================================ */
+@media (min-width: 768px) {
+  .game-container { padding: 1rem 1rem 0; gap: 0.75rem; }
+  h1 { font-size: 2.5rem; }
+  .score-value { font-size: 1.75rem; }
+  .hud-panel { padding: 0.75rem 2rem; }
+}
+
+/* ================================================================
+   RESPONSIVE — Mobile Portrait & Landscape (< 768px)
+================================================================ */
+@media (max-width: 767px) {
+  .game-container {
+    padding: 0.4rem 0.4rem 0;
+    gap: 0.35rem;
+    height: 100dvh;   /* dynamic viewport height (iOS Safari safe) */
   }
-  100% {
-    transform: scale(1.03);
-    text-shadow: 0 0 30px rgba(236, 72, 153, 0.9), 0 0 10px rgba(236, 72, 153, 0.5);
+
+  /* Minimise header */
+  header { padding-bottom: 0; }
+  h1     { font-size: 1.35rem; letter-spacing: 0.1rem; }
+  .tagline { display: none; }
+
+  /* Compact HUD */
+  .hud-panel {
+    padding: 0.4rem 0.75rem;
+    gap: 0.4rem;
+    border-radius: 8px;
   }
+  .score-value  { font-size: 1.2rem; }
+  .score-label  { font-size: 0.58rem; }
+  .score-display { gap: 1rem; }
+  .controls-help { display: none; }  /* replaced by joystick */
+
+  /* Canvas border tighter */
+  .canvas-wrapper {
+    border-radius: 10px;
+    border-width: 1.5px;
+  }
+
+  /* Hide footer on mobile to save space */
+  footer { display: none; }
+
+  /* Show joystick on all small screens regardless of touch capability */
+  .joystick-overlay { display: block; }
+
+  /* Debug panel: move to top-right so it doesn't overlap joystick */
+  #debugPanel {
+    bottom: auto;
+    top: 6px;
+    right: 6px;
+    flex-direction: column;
+    gap: 4px;
+  }
+  #debugPanel button { font-size: 10px !important; padding: 3px 6px !important; }
+
+  /* Overlay text sizes */
+  .overlay-title { font-size: 2rem; }
+  .overlay-text  { font-size: 0.85rem; }
+  .action-btn    { font-size: 0.9rem; padding: 0.65rem 1.8rem; }
+}
+
+/* ================================================================
+   RESPONSIVE — Very small phone (< 380px)
+================================================================ */
+@media (max-width: 379px) {
+  h1 { font-size: 1.1rem; }
+  .score-value { font-size: 1rem; }
+  .joystick-pad {
+    grid-template-columns: 50px 50px 50px;
+    grid-template-rows: 50px 50px 50px;
+  }
+}
+
+/* ================================================================
+   RESPONSIVE — Landscape phone (short, wide)
+================================================================ */
+@media (max-width: 900px) and (max-height: 500px) {
+  header         { display: none; }  /* maximum canvas real-estate in landscape */
+  .game-container { padding: 0.3rem 0.4rem 0; gap: 0.3rem; }
+  .hud-panel     { padding: 0.3rem 0.75rem; }
+  .score-value   { font-size: 1rem; }
+  .tagline       { display: none; }
+  footer         { display: none; }
+
+  /* Joystick moves to bottom-right in landscape */
+  .joystick-overlay {
+    display: block;
+    left: auto;
+    right: 18px;
+    transform: none;
+    bottom: 12px;
+  }
+  .joystick-pad {
+    grid-template-columns: 48px 48px 48px;
+    grid-template-rows: 48px 48px 48px;
+    gap: 4px;
+    padding: 8px;
+  }
+}
+
+/* ================================================================
+   Always-on joystick hint for 500-767px (desktop small window)
+   Shown semi-transparent so it doesn't obstruct
+================================================================ */
+@media (min-width: 500px) and (max-width: 767px) {
+  .joystick-overlay { display: block; opacity: 0.85; }
 }
